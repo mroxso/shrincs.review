@@ -1,0 +1,68 @@
+probe168: leaf-version boundary checks
+
+A. boundary leaf versions, pinned p2mr.py (hashstone copy c07132c9)
+  v=0x00: pinned hash=cb207f5b1c74f630.. control byte=0x01 unmasked formula holds: yes masked formula holds: yes
+  [PASS] A v=0x00 hashes the masked byte
+  [PASS] A v=0x00 control byte is v|1 — got 0x01
+  [PASS] A v=0x00 (even) matches unmasked formula
+  v=0xc2: pinned hash=38eee474e2f86808.. control byte=0xc3 unmasked formula holds: yes masked formula holds: yes
+  [PASS] A v=0xc2 hashes the masked byte
+  [PASS] A v=0xc2 control byte is v|1 — got 0xc3
+  [PASS] A v=0xc2 (even) matches unmasked formula
+  v=0xc4: pinned hash=6da57cc0e4ea3bd3.. control byte=0xc5 unmasked formula holds: yes masked formula holds: yes
+  [PASS] A v=0xc4 hashes the masked byte
+  [PASS] A v=0xc4 control byte is v|1 — got 0xc5
+  [PASS] A v=0xc4 (even) matches unmasked formula
+  v=0xff: pinned hash=4910b7341b94176b.. control byte=0xff unmasked formula holds: no masked formula holds: yes
+  [PASS] A v=0xff hashes the masked byte
+  [PASS] A v=0xff control byte is v|1 — got 0xff
+  [PASS] A v=0xff (odd) differs from unmasked formula
+  v=0xc1: pinned hash=092e549b6f8bf184.. control byte=0xc1 unmasked formula holds: no masked formula holds: yes
+  [PASS] A v=0xc1 hashes the masked byte
+  [PASS] A v=0xc1 control byte is v|1 — got 0xc1
+  [PASS] A v=0xc1 (odd) differs from unmasked formula
+  v=0xc3: pinned hash=38eee474e2f86808.. control byte=0xc3 unmasked formula holds: no masked formula holds: yes
+  [PASS] A v=0xc3 hashes the masked byte
+  [PASS] A v=0xc3 control byte is v|1 — got 0xc3
+  [PASS] A v=0xc3 (odd) differs from unmasked formula
+  v=0xc5: pinned hash=6da57cc0e4ea3bd3.. control byte=0xc5 unmasked formula holds: no masked formula holds: yes
+  [PASS] A v=0xc5 hashes the masked byte
+  [PASS] A v=0xc5 control byte is v|1 — got 0xc5
+  [PASS] A v=0xc5 (odd) differs from unmasked formula
+  v=0xfe: pinned hash=4910b7341b94176b.. control byte=0xff unmasked formula holds: yes masked formula holds: yes
+  [PASS] A v=0xfe hashes the masked byte
+  [PASS] A v=0xfe control byte is v|1 — got 0xff
+  [PASS] A v=0xfe (even) matches unmasked formula
+  v=0xfb: pinned hash=f224a923cd0021ab.. control byte=0xfb unmasked formula holds: no masked formula holds: yes
+  [PASS] A v=0xfb hashes the masked byte
+  [PASS] A v=0xfb control byte is v|1 — got 0xfb
+  [PASS] A v=0xfb (odd) differs from unmasked formula
+  [PASS] A default tapleaf_ver is 0xc0, not 0xc2 — got 0xc0
+  [PASS] A hashstone copy rejects empty script
+  [PASS] A waystone copy accepts empty script, hash matches vector — 83d956a5b36109f8
+
+B. exhaustive single-leaf (m=0) outputs built by the pinned code
+  [PASS] B BIP 360 convention verifies all 256 versions — 256/256
+  [PASS] B Waystone convention verifies none of the 256 versions — 0/256
+
+C. single-leaf outputs built the Waystone way (whole byte, no parity bit)
+  [PASS] C Waystone convention verifies all 256 — 256/256
+  [PASS] C BIP 360 convention verifies only the 128 even versions — 128/256
+  [PASS] C even-version passes under BIP 360 all violate 'last bit must be 1' — 128/128
+
+D. pinned two-leaf spending vector (leafVersion 192 and 250)
+  [PASS] D leaf 0 hash reproduces vector — 8ad69ec7cf41c2a4
+  [PASS] D leaf 1 hash reproduces vector — f224a923cd0021ab
+  [PASS] D merkle root reproduces vector — 6c2dc106ab816b73
+  [PASS] D control block reproduces vector — fb8ad69ec7cf41c2
+  [PASS] D BIP 360 verifies the vector spend (v read = 0xfa) — ok=True v=0xfa
+  [PASS] D Waystone convention fails the vector spend (reads v = 0xfb) — v=0xfb
+
+E. waystone repo empty-script vector (unpinned, informational)
+  [PASS] E empty-script merkle root reproduces vector — cf770796ccfd52aa
+  [PASS] E control block for leaf 0 reproduces vector — c183d956a5b36109
+  [PASS] E control block for leaf 1 reproduces vector — c18ad69ec7cf41c2
+  [PASS] E waystone copy builds the tree without error
+  [PASS] E hashstone copy rejects the same tree (empty script)
+
+summary: 46 checks, 46 pass, 0 fail
